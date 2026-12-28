@@ -91,8 +91,9 @@ const pack=(si,d,edge=.47)=>{const key=si+'|'+d.toFixed(3)+edge;if(packs.has(key
 // One sweet per small session, each as large as its tokens: the big ones find a place first, the small ones fill the gaps at the glass.
 const FILL=.5,TINY=.02;   // sweets take up half of their jar, the rest is air; no sweet is narrower than a fiftieth of the jar
 const mixPack=(si,sizes)=>{const s=shapes[si],rnd=lucky(41),l=[];
-  for(const d of sizes){const r=d/2;let best=null;
-    for(let k=0;k<90;k++){const A=(rnd()-.5)*2.9*(k<70?1:1.4),y=s.y0+r*.9+(s.y1-s.y0-r*1.5)*Math.pow(rnd(),l.length<9?1.6:1),R=Math.max(0,(s.at(y)-r*1.02)*s.f(Math.cos(A),Math.sin(A))),q=1-(k%3===2?rnd()*.5*Math.min(1,d/.25):0),x=Math.sin(A)*R*q,z=Math.cos(A)*R*q;let c=.05;
+  // Past 300 sweets each new one looks at fewer places, so thousands of sessions still open quickly.
+  for(const d of sizes){const r=d/2,tries=l.length<300?90:Math.max(8,Math.round(27000/l.length));let best=null;
+    for(let k=0;k<tries;k++){const A=(rnd()-.5)*2.9*(k<70?1:1.4),y=s.y0+r*.9+(s.y1-s.y0-r*1.5)*Math.pow(rnd(),l.length<9?1.6:1),R=Math.max(0,(s.at(y)-r*1.02)*s.f(Math.cos(A),Math.sin(A))),q=1-(k%3===2?rnd()*.5*Math.min(1,d/.25):0),x=Math.sin(A)*R*q,z=Math.cos(A)*R*q;let c=.05;
       for(const o of l){const e=Math.hypot(x-o.x,y-o.y,z-o.z)-r*.96-o.d*.48;if(e<c)c=e}
       const score=c-(1-q)*.03-(y-s.y0)*.004;if(!best||score>best.score)best={x,y,z,score}}
     const q=new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd()-.5)*2,rnd()*6,(rnd()-.5)*2));l.push({...best,d,h:s.part(best.y),q:[q.x,q.y,q.z,q.w]})}
