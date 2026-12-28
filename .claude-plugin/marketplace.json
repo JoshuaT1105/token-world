@@ -1,0 +1,8 @@
+{
+  "name": "token-world",
+  "owner": { "name": "JoshuaT1105", "url": "https://github.com/JoshuaT1105" },
+  "description": "Token world, a Claude Code skill that shows your token usage as 26 3D worlds.",
+  "plugins": [
+    { "name": "token-world", "source": "./", "description": "See your Claude Code token usage as 26 interactive 3D worlds. Everything stays on your computer.", "category": "productivity" }
+  ]
+}

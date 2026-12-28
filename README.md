@@ -28,6 +28,11 @@ Then start Claude Code and type:
 /token-world
 ```
 
+Other ways to install, if you prefer one of these. The command is the same.
+
+- As a plugin, inside Claude Code 2.1.275 or newer: `/plugin install token-world --marketplace JoshuaT1105/token-world`
+- With the skills CLI: `npx skills add JoshuaT1105/token-world`
+
 You need Claude Code and Python 3.8 or newer. There is nothing else to install, no account and no key.
 
 ## Use it

@@ -1,0 +1,10 @@
+{
+  "name": "token-world",
+  "version": "1.0.0",
+  "description": "See your Claude Code token usage as 26 interactive 3D worlds: a city with a tower for every day, an aquarium, planets, a roller coaster and more. Everything stays on your computer.",
+  "author": { "name": "JoshuaT1105", "url": "https://github.com/JoshuaT1105" },
+  "homepage": "https://github.com/JoshuaT1105/token-world",
+  "repository": "https://github.com/JoshuaT1105/token-world",
+  "license": "MIT",
+  "keywords": ["tokens", "usage", "cost", "3d", "threejs", "data-visualization"]
+}
