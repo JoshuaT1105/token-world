@@ -4,7 +4,7 @@
 
 Type `/token-world` in Claude Code. It reads the logs already on your computer and opens a page where your days are a city, your sessions are planets, and your biggest project is a whale.
 
-![Token world: a city, an aquarium, planets and more, all built from Claude Code usage](images/token-world.gif)
+![Token world: a city, an aquarium, planets and more, all built from Claude Code usage](images/token-world.webp)
 
 **[Try the live demo](https://joshuat1105.github.io/token-world/)** (made-up numbers, nothing to install)
 
