@@ -286,7 +286,7 @@ WORLDS.push({key:'house',label:'Doll\'s house',bg:'#1b3352',fg:'#fff',on:'#1d375
           let [h,s]=solve(e);h=clamp(h,Math.sqrt(s/(e-i))*.86,Math.sqrt(q[i])*1.05);const w=s/h;let x=(W-w)/2;for(let j=i;j<e;j++){const cw=q[j]/h;out.push({x,y,w:cw,h});x+=cw}
           if(!(h>0)||y+h>G*.8||w>wide(y+h)+.05){ok=false;break}y+=h;i=e;r++}
         if(ok)for(let j=0;j<n;j++)q[j]=Math.max(1e-4,q[j]+(want[j]-(out[j].w-2*CW)*(out[j].h-2*CW))*.9)}
-      if(ok||G>W*1.6)return {G,top:out.length?Math.max(...out.map(c=>c.y+c.h)):0,cells:out.map(c=>({...c,in:{x:c.x+CW,y:c.y+CW,w:c.w-2*CW,h:c.h-2*CW}}))}}};
+      if(!ok&&G>W*1.6)return null;if(ok)return {G,top:out.length?Math.max(...out.map(c=>c.y+c.h)):0,cells:out.map(c=>({...c,in:{x:c.x+CW,y:c.y+CW,w:c.w-2*CW,h:c.h-2*CW}}))}}};
 
   // ---------- what stands in each room ----------
   me.hid=T.hide;
@@ -581,7 +581,9 @@ WORLDS.push({key:'house',label:'Doll\'s house',bg:'#1b3352',fg:'#fff',on:'#1d375
     const list=(mode==='s'?P.sessions.map(s=>({s:s.k,k:s.k,g:s})):groups.map(g=>({k:g.k,g}))).map(o=>({...o,v:val(o.g)})).filter(o=>o.g.t>0||o.v>0).sort((a,b)=>b.v-a.v);
     if(mode==='s'&&extra){const l=list.splice(MOST).map(o=>o.g),o={k:'rest',rest:l.length,g:l.reduce((a,s)=>{a.t+=s.t;a.c+=s.c;for(const x of s.rows)a.rows.push(x);return a},{t:0,c:0,rows:[]})};o.v=val(o.g);const i=list.findIndex((a,i)=>i&&a.v<o.v);list.splice(i<0?list.length:i,0,o)}
     const tot=list.reduce((a,o)=>a+o.v,0),K=area()/tot,want=list.map(o=>Math.max(LEAST,o.v*K));let n=mode==='s'?want.findIndex((a,i)=>a<.275||i>=18):want.findIndex((a,i)=>a<.5&&i>0);if(n<0)n=list.length;
-    const R=packRooms(want.slice(0,n),bodyAsp),A=packAttic(want.slice(n),R.W,phone()?.30:want.length-n<60?.262:.29);W=R.W;H=R.H;GG=A.G;
+    let R,A;
+    // The attic can be too full for its roof: then its largest rooms move down into the house, and every room keeps its true size.
+    for(;;n=Math.min(want.length,n+3)){R=packRooms(want.slice(0,n),bodyAsp);A=packAttic(want.slice(n),R.W,phone()?.30:want.length-n<60?.262:.29);if(A)break}W=R.W;H=R.H;GG=A.G;
     const top=A.top||0;uni.uW.value.set(.055,.95,.4,.014);uni.uV.value.set(.035,.8,1.9,0);uni.uSpill.value.set(0,W,1,0);
     buf=newBuf();blobs=[];glows=[];people=[];movers=[];cells=[];cubs=[];byId=new Map();
     const th=mode==='s'?themes(list.slice(0,n).map(o=>o.s)):[];

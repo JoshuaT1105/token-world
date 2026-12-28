@@ -1,7 +1,8 @@
 // Opens worlds with each made-up history, straight from disk, and reports crashes, broken text, slow opens and network use.
 // node tests/worlds.js <sets folder> <set> <worlds, comma separated, or part/parts such as 0/3> [picture folder]
-const {chromium}=require('playwright');const [,,S,set,which='0/1',shots]=process.argv,[i0,n]=which.split('/');
-(async()=>{const release=process.env.SLOT?await require(process.env.SLOT)():()=>{};const b=await chromium.launch({args:['--use-gl=swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:760}});p.setDefaultTimeout(60000);
+// SIZE=390x844 in front of the command tests a phone.
+const {chromium}=require('playwright');const [,,S,set,which='0/1',shots]=process.argv,[i0,n]=which.split('/'),[VW,VH]=(process.env.SIZE||'1280x760').split('x').map(Number);
+(async()=>{const release=process.env.SLOT?await require(process.env.SLOT)():()=>{};const b=await chromium.launch({args:['--use-gl=swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:VW,height:VH}});p.setDefaultTimeout(60000);
 const bad=[];let at='';p.on('pageerror',e=>bad.push(at+' ERR '+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>m.type()==='error'&&bad.push(at+' CON '+m.text().slice(0,200)));p.on('requestfailed',r=>bad.push('REQ '+r.url()));p.on('request',r=>/^https?:/.test(r.url())&&bad.push('NET '+r.url()));
 await p.goto(`file://${require('path').resolve(S)}/${set}/index.html#dive-total`);await p.waitForFunction(()=>window.TW&&TW.now);
 await p.addStyleTag({content:'#stage>*{animation:none!important}'});

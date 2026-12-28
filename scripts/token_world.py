@@ -486,17 +486,23 @@ Speed up the build|Explain this codebase|Write the README|Update dependencies|Da
 Set up continuous tests|Move to TypeScript|Database cleanup|Image compressor|Kanban board|Launch page|Logo ideas""".replace("\n", "|").split("|")
 
 
-def demo_data(sessions=170, first="2026-07-20", last="2026-12-24", seed=7, big=1.6e9):
+# A lively half year: a dozen big projects that overlap, busy weeks and quiet ones.
+DEMO = {"big": 8.6e8, "tail": 1.03, "seed": 3, "leads": (.87, .60, .74, .34, .95, .47, .17, .81, .67, .06, .54, .26, .91, .40),
+        "longest": 11}
+
+
+def demo_data(sessions=170, first="2026-07-20", last="2026-12-24", seed=7, big=1.6e9, tail=1.35, leads=(), longest=6):
     """A believable half year of someone who does not exist."""
     rnd = random.Random(seed)
     a, b = dt.date.fromisoformat(first), dt.date.fromisoformat(last)
     span = (b - a).days + 1
     rows, names, cached = [], [], {}
     for i in range(sessions):
-        total = big / (i + 1) ** 1.35 * rnd.uniform(.8, 1.2)
-        days = 1 if total < 3e7 or span == 1 else min(span, rnd.randint(2, 6))
+        total = big / (i + 1) ** tail * rnd.uniform(.8, 1.2)
+        days = 1 if total < 3e7 or span == 1 else min(span, rnd.randint(min(longest // 2, 2 if i > 13 else 9), longest if i < 14 else 6))
         lead = i < 8 and [span - 5, span - 24, span - 48, span - 13, span - 80, span - 4, span - 100, span - 32][i]
-        start = max(0, min(span - 1, lead if i < 8 else int(span * rnd.random() ** .8)))
+        lead = int(leads[i] * span) if i < len(leads) else lead
+        start = max(0, min(span - 1, lead if i < max(8, len(leads)) else int(span * rnd.random() ** .8)))
         parts = [rnd.uniform(.4, 1.6) for _ in range(days)]
         for d, p in enumerate(parts):
             day = a + dt.timedelta(min(span - 1, start + d))
@@ -583,7 +589,7 @@ def main(argv=None):
         p.error("--out cannot be the project's own docs folder: that is the public demo, and your page is private.")
     models, guessed = {}, set()
     if a.demo:
-        data = demo_data()
+        data = demo_data(**DEMO)
     else:
         for e in a.logs:
             if not Path(e).expanduser().is_dir():
