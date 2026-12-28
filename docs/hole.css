@@ -1,0 +1,21 @@
+/* Black hole */
+.hole svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hole svg line{stroke:#f6efe4;stroke-width:1;stroke-opacity:.75}
+.hole svg circle{fill:#0b0908;stroke:#f6efe4;stroke-width:1.5}
+.hole .head p{max-width:32ch;text-shadow:0 0 12px #000,0 0 4px #000}
+.hole .mark{position:absolute;left:0;top:0;min-height:44px;padding:0 6px;display:grid;align-content:center;text-align:left;line-height:1.2;font-size:15px;white-space:nowrap;text-shadow:0 0 8px #000,0 0 3px #000;visibility:hidden;z-index:2}
+.hole .mark span{color:#e9c79a}
+.hole .mark:hover b{text-decoration:underline;text-underline-offset:4px}
+.hole .tip{background:#0b0908e6;color:#f6efe4;box-shadow:0 0 0 1px #f6efe440}
+.hole .tools button:disabled{opacity:.5;cursor:default}
+.hole .clocks{position:absolute;left:calc(max(24px,2.6vw) - 14px);bottom:76px;padding:6px 14px;border-radius:14px;background:#0b0908a6;display:flex;gap:28px;pointer-events:none;text-shadow:0 0 12px #000,0 0 4px #000}
+.hole .clocks span{display:block;font-size:15px}
+.hole .clocks b{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+#card .drop{display:block;width:100%;margin:8px 0 6px;border-radius:22px;background:#141414;color:#fff;font-weight:600}
+.hole .count{animation:none!important;color:#f6efe4;position:absolute;left:0;top:0;font-size:19px;font-weight:700;line-height:1;padding:10px 14px;border-radius:22px;background:#0b0908d9;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap;z-index:2}
+.hole .orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hole .orb{position:absolute;left:0;top:0;text-align:center;line-height:1.12;visibility:hidden;text-shadow:0 0 10px #000,0 0 4px #000,0 0 2px #000}
+.hole .orb span{display:block;font-size:max(15px,.62em);font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hole .orb.two span{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.hole .orb b{display:block;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hole .clocks{left:8px;padding:6px 8px}}

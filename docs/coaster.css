@@ -1,0 +1,20 @@
+/* Coaster */
+.coaster .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0a2f6b80,#0a2f6b00 84px),radial-gradient(ellipse 560px 260px at 160px 140px,#0a2f6b85,#0a2f6b00),linear-gradient(#0a2f6b00 calc(100% - 128px),#0a2f6bb8 calc(100% - 60px),#0a2f6bd9)}
+.coaster .head h1{text-shadow:0 2px 20px #0a2f6b66}
+.coaster .head p{max-width:44ch;font-weight:500;text-wrap:balance;text-shadow:0 1px 2px #0a2f6bb3,0 0 12px #0a2f6bb3}
+.coaster .head .day{font-size:20px;font-weight:650}
+.coaster .head .unit:empty{display:none}
+.coaster .tools{bottom:92px}
+.strip{position:absolute;left:max(24px,2.6vw);right:max(24px,2.6vw);bottom:8px;height:78px;cursor:pointer;touch-action:none;z-index:2}
+.strip canvas{width:100%;height:100%;pointer-events:none}
+.carded .strip{right:calc(max(16px,2vw) + 400px)}
+.peak{position:absolute;left:0;top:0;min-height:44px;padding:0 10px;display:none;flex-direction:column;align-items:center;justify-content:center;line-height:1.12;text-shadow:0 1px 2px #0a2f6b,0 0 6px #0a2f6bd9,0 0 16px #0a2f6b99;white-space:nowrap}
+.peak.on{display:flex}
+.peak b{font-size:19px;font-weight:750}
+.peak span{font-size:14px;font-weight:600}
+.here{position:absolute;left:0;top:0;background:#fff;color:#0c3470;font-weight:700;font-size:14px;line-height:1;padding:6px 10px;border-radius:14px;white-space:nowrap;pointer-events:none}
+.here::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
+.fade{position:absolute;inset:0;background:#dff1ff;opacity:0;pointer-events:none}
+.fade.go{animation:coasterfade .32s ease-out}
+@keyframes coasterfade{0%{opacity:.95}25%{opacity:.95}100%{opacity:0}}
+@media(max-width:760px){.coaster .shade{background:linear-gradient(#0a2f6b99,#0a2f6b66 150px,#0a2f6b00 260px),linear-gradient(#0a2f6b00 calc(100% - 150px),#0a2f6bb8 calc(100% - 60px),#0a2f6bd9)}.coaster.riding .shade{background:linear-gradient(#0a2f6bcc,#0a2f6b99 215px,#0a2f6b00 290px),linear-gradient(#0a2f6b00 calc(100% - 150px),#0a2f6bb8 calc(100% - 60px),#0a2f6bd9)}.coaster .tools{left:8px;right:8px}.coaster .tools button{padding:0 10px}.coaster .strip{left:16px;right:16px}.coaster .head .day{font-size:17px}.coaster .head p{font-size:16px;margin-top:4px}.carded .strip{right:16px}}

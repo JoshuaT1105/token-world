@@ -1,0 +1,13 @@
+/* Pop-up book */
+.popup .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0d1a33b8,#0d1a3300 74px),radial-gradient(ellipse 560px 300px at 150px 150px,#0d1a33e6,#0d1a33a6 50%,#0d1a3300)}
+.popup .head .day{font-size:20px;font-weight:650}
+.popup .head p{max-width:25ch;text-wrap:balance;text-shadow:0 1px 3px #0d1a33}
+.popup .tools{gap:6px 18px}
+.popup .leaves,.popup .more{display:flex;gap:4px}
+@media(max-width:760px){.popup .shade{background:linear-gradient(#0d1a33f2,#0d1a33d9 190px,#0d1a3300 290px)}.popup .tools{left:4px;right:4px;gap:6px}.popup .tools button{padding:0 9px;min-width:44px}.popup .leaves{gap:2px}.popup .head p{max-width:none;margin-top:4px;font-size:15px}.popup .head .day{font-size:17px}}
+.popup .head .big{font-size:clamp(50px,6.7vw,96px)}
+#stage.popup>.tip{animation-duration:.1s}
+/* A long book is leafed through with a list of its pages and a step either way */
+.popup .jump select{min-height:44px;min-width:128px;padding:0 14px;border:0;border-radius:22px;background:var(--fg);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
+.popup .jump button{min-width:44px;padding:0;font-size:22px;line-height:1}
+.popup .jump button:disabled{opacity:.45;cursor:default}

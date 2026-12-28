@@ -1,0 +1,25 @@
+/* Library */
+.lib-shade{position:absolute;inset:0 0 auto;height:104px;background:linear-gradient(#fffffff5 52%,#fff0);pointer-events:none}
+/* The headline is printed on a plain white label, like the one on a library book, so any shelf can pass behind it */
+.lib-head{top:80px;left:max(12px,1.6vw);width:min(clamp(390px,24vw,480px),calc(100vw - 24px));max-width:none;padding:18px 20px 16px;background:#fff;box-shadow:0 1px 6px #0003;transition:opacity .9s}
+.lib-head .big{font-size:clamp(61px,3.9vw,76px)}
+.lib-head p{font-size:17px;max-width:none}
+@media(max-height:560px){.lib-hint{display:none}}
+.lib-early .lib-lift,.lib-reading .lib-head,.lib-reading .lib-lift{opacity:0;pointer-events:none}
+.lib-lift{position:absolute;right:max(16px,1.8vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;transition:opacity .9s;z-index:2}
+.lib-lift button{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0;height:44px;color:#15181c}
+.lib-lift b{order:2;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:650;box-shadow:0 1px 5px #0003}
+.lib-lift span{background:#fff;border-radius:14px;padding:3px 11px;font-size:15px;opacity:0;transition:opacity .2s;white-space:nowrap;box-shadow:0 1px 5px #0003}
+.lib-lift:hover span,.lib-lift button:focus-visible span,.lib-lift [aria-current] span{opacity:1}
+.lib-lift [aria-current] b{background:#15181c;color:#fff}
+.lib-tools{transition:opacity .9s}
+.lib-tools button,.lib-read button,.lib-pick{background:#fff!important;box-shadow:0 1px 6px #0003!important;border-radius:22px;min-height:44px}
+.lib-pick{font:inherit;color:inherit;border:0;padding:0 14px;width:178px;cursor:pointer;text-overflow:ellipsis}
+.lib-read{left:0;right:0;justify-content:center}
+.lib-small .lib-lift span{display:none}
+.lib-small .lib-lift{right:8px}
+.lib-small .lib-tools{right:12px}
+.lib-small .lib-pick{width:150px;flex:1 1 130px}
+@media(max-width:760px){.lib-shade{height:134px}.lib-head{top:100px;left:12px;padding:12px 14px}.lib-head .big{font-size:42px}.lib-head p{font-size:15px;margin-top:5px}}
+@media(max-height:620px){.lib-lift button{height:36px}.lib-lift b{width:30px;height:30px}}
+.lib-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}

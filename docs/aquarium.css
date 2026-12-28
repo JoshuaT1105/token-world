@@ -1,0 +1,9 @@
+/* Aquarium: a soft shade where the words are, and names that float beside the largest animals */
+.aquarium .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 580px 250px at 120px 140px,rgb(2 38 60/.72),rgb(2 38 60/.5) 40%,transparent),radial-gradient(ellipse 520px 108px at calc(100% - 170px) 12px,rgb(2 38 60/.78),rgb(2 38 60/.66) 48%,transparent)}
+.aquarium .names{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.aquarium .names div{position:absolute;left:0;top:0;max-width:210px;text-align:center;font-size:14px;line-height:1.22;filter:drop-shadow(0 0 2px rgb(2 38 60/.8)) drop-shadow(0 0 7px rgb(2 38 60/.85));will-change:transform}
+.aquarium .names b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:650;text-wrap:balance}
+.aquarium .names span{font-variant-numeric:tabular-nums;opacity:.92}
+.aquarium .names .first{font-size:17px;max-width:200px}
+.aquarium .tip{line-height:1.35}
+@media(max-width:760px){.aquarium .shade{background:linear-gradient(rgb(2 38 60/.78),rgb(2 38 60/.66) 150px,rgb(2 38 60/.34) 215px,transparent 300px)}.aquarium .names div{font-size:13px;max-width:140px}.aquarium .names .first{font-size:15px;max-width:180px}}

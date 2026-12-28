@@ -1,0 +1,74 @@
+/* Then and now */
+.tn .head{max-width:min(348px,33vw)}
+.tn .head h1{white-space:nowrap;width:fit-content;word-spacing:-.2em}
+.tn .head small{font-size:.42em;letter-spacing:-.01em}
+.tn .head p{max-width:40ch}
+.tn .head .hint{font-size:15px;margin-top:6px;opacity:.92}
+.tn .tn-diff{position:absolute;left:max(24px,2.6vw);width:min(max(348px,21.5vw),33vw,430px);z-index:3;overflow:hidden}
+.tn .tn-diff ul{list-style:none;margin:0;padding:0}
+.tn .tn-diff h2,.tn .tn-diff button{display:grid;grid-template-columns:14px minmax(0,1fr) 50px 74px;gap:8px;align-items:center;margin:0;width:100%;min-height:28px;padding:0;font-size:15px;line-height:1.2;text-align:left;font-variant-numeric:tabular-nums}
+.tn .tn-diff h2{grid-template-columns:minmax(0,1fr) 74px 74px;gap:8px;font-weight:700;align-items:end;padding-bottom:4px}
+.tn .tn-diff h2 em,.tn .tn-diff h2 b{font-weight:400;font-size:14px;white-space:nowrap}
+.tn .tn-diff i{width:14px;height:14px;border-radius:3px}
+.tn .tn-diff span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tn .tn-diff em,.tn .tn-diff b{font-style:normal;text-align:right}
+.tn .tn-diff button b{font-weight:700}
+.tn .tn-diff button em{opacity:.9}
+.tn .tn-diff button:hover span,.tn .tn-diff button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:3px}
+.tn .tn-diff p{display:flex;justify-content:space-between;gap:10px;margin:4px 0 0;font-size:14px;line-height:26px;white-space:nowrap}
+.tn .tn-diff .every{display:block;flex:none;width:auto;min-height:26px;font-size:14px;font-weight:700;line-height:26px;text-decoration:underline;text-underline-offset:3px}
+.tn .tn-diff .all{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent;margin-right:-12px;padding-right:12px}
+.tn .tn-over{position:absolute;inset:0;pointer-events:none;z-index:2;animation:arrive .5s ease-out}
+.tn .tn-over .tn-ax{position:absolute;width:1.5px;background:#fff;opacity:.6}
+.tn .tn-over .tn-tk{position:absolute;width:6px;height:1.5px;background:#fff;opacity:.7;margin-top:-.75px}
+.tn .tn-num{position:absolute;transform:translate(-100%,-50%);font-size:14px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tn .tn-val{position:absolute;display:flex;flex-direction:column;align-items:center;font-size:15px;line-height:1.15;white-space:nowrap;text-shadow:0 0 3px #0f2b45,0 0 7px #0f2b45,0 1px 10px #0f2b45;font-variant-numeric:tabular-nums}
+.tn .tn-val.up{transform:translate(-50%,-100%) translateY(-5px)}
+.tn .tn-val.dn{transform:translate(-50%,5px)}
+.tn.open .facts,.tn.open .tn-strip{visibility:hidden}
+.tn .tools .tn-more{display:none}
+
+/* Any two months or weeks: a small copy of the picture */
+.tn .tn-strip{position:absolute;right:max(24px,2.6vw);bottom:14px;z-index:3;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 432px)}
+.tn .tn-strip .tn-all{flex:none;align-self:end;margin-bottom:4px;border-radius:22px;padding:0 16px;white-space:nowrap;background:color-mix(in srgb,var(--on) 82%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 55%,transparent)}
+.tn .tn-strip .tn-all[aria-pressed=true]{background:var(--fg);color:var(--on);font-weight:700}
+.tn .tn-strip[hidden]{display:none}
+.tn .tn-cap{flex:none;display:grid;grid-template-rows:44px 36px;font-size:14px;white-space:nowrap;text-align:right}
+.tn .tn-cap span{align-self:end;padding-bottom:1px}
+.tn .tn-cap span+span{align-self:start;padding:2px 0 0}
+.tn .tn-sc{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tn .tn-sc::-webkit-scrollbar{display:none}
+.tn .tn-sc .tn-c{flex:0 1 auto;width:54px;min-width:36px;display:grid;grid-template-rows:44px 36px}
+.tn.weeks .tn-sc .tn-c{flex:none;min-width:0;width:28px}
+.tn .tn-sc button{position:relative;padding:0;min-height:0;display:block;font-size:14px;line-height:16px}
+.tn .tn-sc i{position:absolute;left:18%;right:18%;background:#fff;opacity:.5}
+.tn .tn-sc .up{border-bottom:1.5px solid rgba(255,255,255,.7)}
+.tn .tn-sc .up i{bottom:17px}
+.tn .tn-sc .up span{position:absolute;left:0;right:0;bottom:0;text-align:center;white-space:nowrap}
+.tn .tn-sc .dn i{top:3px;background:#8fd0e6}
+.tn .tn-sc button:hover i{opacity:.8}
+.tn .tn-sc button[aria-pressed=true] i{opacity:1}
+.tn .tn-sc button[aria-pressed=true]{background:rgba(255,255,255,.2);border-radius:6px 6px 0 0}
+.tn .tn-sc .dn[aria-pressed=true]{border-radius:0 0 6px 6px}
+.tn.picks .facts{bottom:106px}
+.tn .tn-diff .also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:4px}
+.tn .tn-diff .also button{grid-template-columns:14px minmax(0,1fr);font-size:14px;min-height:26px}
+.tn .tn-diff h3{margin:0;font-size:14px;line-height:26px;font-weight:400;opacity:.9}
+.tn .tn-diff .also{margin:4px 0 0}
+.tn .tn-diff .nm{display:flex;gap:6px;align-items:baseline}
+.tn .tn-diff .nm small{flex:none;font-size:14px;opacity:.85}
+@media(pointer:coarse){.tn.weeks .tn-sc .tn-c{width:44px}}
+@media(max-width:1000px){.tn .tn-strip{left:12px;right:12px;bottom:66px;max-width:none}.tn .tn-cap{display:none}.tn.picks .facts{bottom:158px}}
+@media(max-width:700px){
+.tn .tn-sc .tn-c{flex:none;width:44px}.tn .tn-diff{display:none}.tn .tools .tn-more{display:block}
+.tn .head,.tn .head p{max-width:calc(100vw - 32px)}.tn .head p{font-size:16px;line-height:1.35}.tn .head .hint{font-size:14px;margin-top:3px}
+.tn .tools{flex-wrap:nowrap}.tn .tools .pair{margin-right:8px}.tn .tools button{padding:0 clamp(9px,2.4vw,16px);font-size:15px}
+.tn.open .head{visibility:hidden}.tn.open .tn-strip{visibility:hidden}
+.tn.listing .tn-diff{display:block;left:16px;right:16px;width:auto}.tn.listing .hint{display:none}.tn .tn-diff .all button{min-height:44px}.tn.listing .tn-over,.tn.listing canvas{opacity:.0}
+.tn .facts span{-webkit-line-clamp:2;min-height:2.6em}
+}
+@media(min-width:701px) and (max-height:800px){.tn .tn-diff h2,.tn .tn-diff button{min-height:26px}}
+@media(pointer:coarse){.tn .tn-diff .every{position:relative}.tn .tn-diff .every::after{content:'';position:absolute;inset:-9px}}
+.tn .tip{animation:none}
+@media(max-width:1000px){.tn .tn-strip .tn-all{align-self:center;margin:0}}
+.tn .tn-num{text-shadow:0 0 4px #17374f,0 0 8px #17374f}

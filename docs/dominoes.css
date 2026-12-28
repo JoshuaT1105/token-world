@@ -1,0 +1,27 @@
+/* Dominoes */
+.dominoes{position:absolute;inset:0}
+.dominoes .head{text-shadow:0 0 14px #2a1407d0,0 1px 4px #2a1407b0;z-index:2}
+.dominoes .head p.dday{font-weight:700;font-size:19px;margin-top:12px}
+.dominoes .head p.dunit{margin-top:4px;max-width:34ch;text-wrap:balance}
+.dominoes .tools{bottom:98px;z-index:3}
+.dominoes .dstrip{position:absolute;left:max(24px,2.6vw);right:max(24px,2.6vw);bottom:10px;height:78px;cursor:pointer;z-index:2;touch-action:manipulation}
+.dominoes .dstrip canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px #2a1407a0)}
+.dominoes::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(#2a140700,#2a1407b8);pointer-events:none;z-index:1}
+@media(max-width:760px){.dominoes .head p.dday{font-size:17px;margin-top:8px}.dominoes .head p.dunit{font-size:16px}.dominoes .dstrip{left:16px;right:16px}}
+.dominoes .dlead{display:none;font-size:15px;margin-top:4px}
+.dominoes .dboard{position:absolute;right:max(24px,2.6vw);top:84px;width:262px;height:222px;opacity:0;transition:opacity .5s;pointer-events:none;z-index:2;text-shadow:0 0 10px #2a1407,0 1px 3px #2a1407}
+.dominoes .dboard.on{opacity:1}
+.dominoes .dboard::before{content:"";position:absolute;inset:-60px -60px -50px -90px;background:radial-gradient(closest-side,#2a1407b8,#2a140790 55%,#2a140700);z-index:-1}
+.dominoes .dboard p{margin:0;font-weight:700}
+.dominoes .dboard div{position:absolute;left:0;right:0;top:30px;height:32px;display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .3s}
+.dominoes .dboard span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dominoes .dboard b{flex:none;font-variant-numeric:tabular-nums}
+.dominoes .dboard i{position:absolute;left:0;bottom:0;width:100%;height:7px;border-radius:2px;transform-origin:0 0;transition:transform .15s linear;box-shadow:inset 0 0 0 1px #fff5}
+.dominoes .dname{position:absolute;left:0;top:0;pointer-events:none;color:#fff8ea;font-size:15px;line-height:22px;white-space:nowrap;z-index:1;text-shadow:0 0 6px #2a1407,0 0 2px #2a1407,0 1px 3px #2a1407}
+.dominoes .dname span{margin-left:10px;font-variant-numeric:tabular-nums}
+@media(max-width:899px){.dominoes .dboard{display:none}.dominoes .dlead{display:block}}
+@media(max-width:760px){.dominoes .dname{font-size:14px;line-height:19px}}
+@media(prefers-reduced-motion:reduce){.dominoes .dboard div,.dominoes .dboard i{transition:none}}
+@media(min-width:1500px){.dominoes .dname{font-size:18px;line-height:28px}}
+@media(max-width:760px){.dominoes .tools button{padding:0 12px}}
+.dominoes .head::before{content:"";position:absolute;inset:-50px -90px -44px -60px;background:radial-gradient(closest-side,#2a140796,#2a140766 60%,#2a140700);z-index:-1}

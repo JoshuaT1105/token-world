@@ -1,0 +1,22 @@
+/* Stadium */
+.st-shade{position:absolute;left:0;top:0;width:min(980px,130vw);height:520px;background:radial-gradient(100% 100% at 0 0,#041b25f7,#041b25e6 40%,#041b25a8 58%,#041b2500 82%);pointer-events:none;opacity:.72}
+.st-busy .st-shade{opacity:1}
+.st-head{max-width:min(470px,86vw)}
+@media(min-width:1000px){.st-head{max-width:640px}.st-head p{width:460px}}
+.st-head p{text-shadow:0 1px 2px #06222c,0 0 14px #06222ccc;max-width:none}
+.st-head .st-now{margin-top:6px;min-height:2.9em}
+.st-tools{right:12px}
+.st-view{min-width:118px}
+@media(min-width:1100px){.st-tools{right:420px}}
+@media(max-width:760px){.st-shade{height:400px}.st-head p{font-size:15px;margin-top:5px}.st-head .big{font-size:46px}.st-tools button{padding:0 13px}}
+.st-head,.st-shade{transition:opacity .4s}
+.st-meet .st-head,.st-meet .st-shade{opacity:0}
+.st-top{position:absolute;inset:0 0 auto;height:92px;background:linear-gradient(#041b25c4,#041b2590 52%,#041b2500);pointer-events:none}
+.st-meet .st-top{background:linear-gradient(#041b25f0,#041b25c8 55%,#041b2500)}
+@media(max-width:760px){.st-top{height:128px}}
+@media(max-width:760px){.st-busy .st-shade{width:100%;height:350px;background:linear-gradient(#041b25f2,#041b25d9 66%,#041b2500)}}
+.st-tag{position:absolute;left:0;top:0;padding:6px 11px 7px;border-radius:7px;font-size:14px;line-height:1.25;white-space:nowrap;pointer-events:none;z-index:1;max-width:250px;box-shadow:0 2px 10px #041b2580}
+.st-tag b,.st-tag span{display:block;overflow:hidden;text-overflow:ellipsis}
+.st-tag span{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.st-tag{font-size:13px;padding:4px 8px 5px;max-width:min(250px,43vw)}}
+@media(min-width:560px) and (max-width:760px){.st-tools{gap:3px}.st-tools button{padding:0 11px}.st-view{min-width:104px}}

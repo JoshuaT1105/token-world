@@ -1,0 +1,34 @@
+/* Metro map */
+.metro .map{position:absolute;inset:0;touch-action:none;cursor:grab}
+.metro .map.grab{cursor:grabbing}
+.metro .map.hit{cursor:pointer}
+.metro .head{z-index:2;transition:opacity .2s}
+.metro .head .big{font-size:clamp(46px,7vw,92px)}
+.metro .head p{max-width:40ch;text-wrap:pretty}
+.metro .facts{transition:opacity .2s}
+.metro.near .head,.metro.near .facts{opacity:0;visibility:hidden}
+/* The key holds every line; it scrolls inside itself. */
+.metro .key{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#10263a55 transparent;padding-right:4px;mask-image:linear-gradient(#000 calc(100% - 22px),#0003)}
+.metro .key button{grid-template-columns:20px minmax(0,1fr) auto}
+.metro .key i{width:20px;height:6px;border-radius:3px}
+.metro .key span{display:flex}
+.metro .key em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metro .key em.day{flex:none;white-space:pre}
+.metro .key i.cased{box-shadow:0 0 0 1.5px #10263a}
+.metro .tools button{background:#fff}
+.metro .tools button[aria-pressed=true]{background:var(--fg)}
+.metro .tools button:disabled{opacity:.4;cursor:default}
+.metro .scale{position:absolute;right:max(24px,2.6vw);bottom:18px;height:44px;margin:0;display:flex;align-items:center;gap:14px;font-size:14px;pointer-events:none;z-index:2;font-variant-numeric:tabular-nums}
+.metro .scale span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.metro .scale .wider{margin-right:12px}
+.metro .scale svg{display:block;overflow:visible}
+.metro .where{position:absolute;left:max(24px,2.6vw);top:72px;z-index:3;display:none}
+.metro.near .where{display:block}
+.metro .where canvas{display:block;width:260px;height:96px;border-radius:6px;box-shadow:0 0 0 1.5px #10263a;touch-action:none;cursor:pointer}
+.metro .where p{margin:6px 0 0;font-size:14px;line-height:1.3;width:max-content;padding:2px 8px;margin-left:-8px;border-radius:6px;background:#c3dde8}
+@media(max-height:820px){.metro .key button{min-height:26px}}
+@media(max-width:1180px){.metro .scale{gap:12px}.metro .scale .wider{margin-right:0}}
+@media(max-width:1060px){.metro .scale .wider{display:none}}
+@media(max-width:760px){.metro:not(.near) .zoom button:last-child{display:none}.metro .where{top:104px;left:12px}.metro .where canvas{width:200px;height:74px}.metro.near .scale{display:none}}
+/* On a phone the sizes are explained beside the big number. */
+@media(max-width:560px){.metro:not(.near) .zoom{display:none}.metro .scale{right:16px;bottom:auto;top:104px;height:auto;width:min(150px,38vw);flex-wrap:wrap;justify-content:flex-end;gap:3px 10px;line-height:1.2}.metro .scale .of{width:100%;justify-content:flex-end}}

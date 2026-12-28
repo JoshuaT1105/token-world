@@ -1,0 +1,14 @@
+.planets{background:#04070d}
+.planets canvas{position:absolute;inset:0;animation:none}
+.planets .veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 520px 300px at 150px 150px,#04070db8,#04070d00),linear-gradient(#04070dcc,#04070d00 74px)}
+.planets .names{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.planets .names div{position:absolute;left:0;top:0;width:max-content;max-width:210px;text-align:center;font-size:14px;line-height:1.25;color:#dfe4ec;text-shadow:0 0 3px #04070d,0 1px 10px #04070d,0 0 18px #04070d;transition:opacity .35s;font-variant-numeric:tabular-nums}
+.planets .names b{display:block;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.planets .names span{display:block}
+.planets .names .large{font-size:16px;max-width:320px}
+.planets .head,.planets .tools{z-index:3}
+.planets .head p{text-shadow:0 0 3px #04070d,0 1px 12px #04070d}
+.planets .head{transition:opacity .4s}
+.planets.near .head{opacity:0}
+@media(max-width:700px){.planets .names div{font-size:13px;max-width:140px}.planets .names .large{font-size:14px;max-width:190px}}
+@media(prefers-reduced-motion:reduce){.planets .names div,.planets .head{transition:none}}

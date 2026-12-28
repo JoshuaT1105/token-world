@@ -1,0 +1,14 @@
+/* Holiday tree: the picture fills the page, the words lie on the dark window */
+.tree{background:#10182b}
+.tree>canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+.tree .head{text-shadow:0 1px 14px rgb(8 16 34/.55)}
+.tree .head p{transition:opacity .4s}
+.tree.picked .head p{opacity:0}
+@media(max-width:760px){.tree.picked .head p{display:none}}
+@media(min-width:561px) and (max-width:999px){.tree .head p{max-width:29ch}}
+/* on a visit the picture runs under the words, so it darkens softly behind them */
+.tree .head{z-index:2}
+.tree::before{content:"";position:absolute;inset:0 0 auto;height:300px;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse 480px 220px at 120px 70px,rgba(9,14,32,.93) 20%,rgba(9,14,32,.74) 52%,rgba(9,14,32,.3) 78%,transparent),linear-gradient(rgba(9,14,32,.6),transparent 100px)}
+.tree.picked::before{opacity:1}
+@media(max-width:760px){.tree::before{height:230px;background:linear-gradient(rgba(9,14,32,.9) 40%,rgba(9,14,32,.72) 66%,transparent)}}
+@media(max-width:760px){.tree::before{opacity:.5}.tree.picked::before{opacity:1}}

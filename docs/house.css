@@ -1,0 +1,8 @@
+/* Doll's house: dusk behind the words; when you look into a room the words step aside */
+.house{background:#1b3352}
+.house .head{text-shadow:0 1px 10px rgb(10 24 48/.5);transition:opacity .35s}
+.house::before{content:'';position:absolute;inset:0 0 auto;height:96px;z-index:1;pointer-events:none;background:linear-gradient(rgb(16 32 58/.92),rgb(16 32 58/.62) 58%,transparent);opacity:0;transition:opacity .35s}
+.house.close::before{opacity:1}
+.house.close .head{opacity:0}
+.house .tip b{font-weight:700}
+.house .head p{text-wrap:balance}
